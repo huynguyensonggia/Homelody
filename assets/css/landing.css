@@ -1092,3 +1092,26 @@ html[lang="en"] .hero__title .title-italic { white-space: normal; }
   }
   .story__body { text-wrap: balance; }
 }
+
+/* Hỏi nhanh (FAQ) — nội dung tĩnh trong HTML để Google và trợ lý AI đọc được */
+.faq { padding-block: var(--section-y); }
+.faq__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.faq__heading .h2 { margin-top: 8px; }
+.faq__list { border-top: 1px solid var(--line); }
+.faq__item { border-bottom: 1px solid var(--line); }
+.faq__item summary { position: relative; display: block; padding: 22px 44px 22px 0; cursor: pointer; font-weight: 500; line-height: 1.5; color: var(--ink); list-style: none; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 300; color: var(--accent); transition: transform .2s var(--ease); }
+.faq__item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq__item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.faq__item p { max-width: 68ch; margin: 0 0 18px; color: var(--muted); line-height: 1.8; }
+.faq__item p:last-child { margin-bottom: 24px; }
+.faq__item a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.work-page .faq { padding-block: 72px; }
+@media (max-width: 959px) {
+  .faq__inner { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 767px) {
+  .faq, .work-page .faq { padding-block: 56px; }
+  .faq__item summary { padding-block: 18px; }
+}

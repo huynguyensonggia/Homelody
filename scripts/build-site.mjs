@@ -56,7 +56,7 @@ function copy(relative) {
   }
   if (
     !allowed.has(path.extname(relative).toLowerCase()) &&
-    !["_headers", "sitemap.xml"].includes(relative)
+    !["_headers", "sitemap.xml", "robots.txt", "llms.txt"].includes(relative)
   )
     return;
   fs.mkdirSync(path.dirname(path.join(destination, relative)), {
@@ -71,6 +71,8 @@ for (const entry of [
   "404.html",
   "_headers",
   "sitemap.xml",
+  "robots.txt",
+  "llms.txt",
   "admin",
   "assets",
   "public",
