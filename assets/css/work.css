@@ -59,3 +59,14 @@
   .work-actions { gap: 10px; }
   .work-page .work-actions .btn { padding-inline: 16px; }
 }
+/* Landscape strip of upstairs photos under the hero: one row on desktop, swipeable on phones. */
+.work-strip { padding-bottom: 72px; }
+.work-strip__list { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 24px; list-style: none; padding: 0; margin: 0; }
+.work-strip img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-media); }
+@media (max-width: 959px) { .work-strip__list { gap: 16px; } }
+@media (max-width: 767px) {
+  .work-strip { padding-bottom: 48px; }
+  .work-strip__list:not(.work-strip__list--1) { grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
+  .work-strip__list::-webkit-scrollbar { display: none; }
+  .work-strip li { scroll-snap-align: start; }
+}
